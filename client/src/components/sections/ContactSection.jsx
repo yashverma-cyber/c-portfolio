@@ -84,8 +84,7 @@ export function ContactSection() {
 
           {/* Right Column: Contact Form */}
           <div 
-            className="lg:col-span-7 bg-white/70 border p-8 rounded-2xl shadow-sm"
-            style={{ borderColor: `${theme.border}50` }}
+            className="lg:col-span-7 bg-white border border-[#D9AEBA] p-8 rounded-2xl shadow-[0_6px_24px_rgba(181,94,121,0.08)]"
           >
             {submitted ? (
               <div className="py-12 text-center space-y-3">

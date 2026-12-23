@@ -5,7 +5,7 @@ import { MyStoryPage } from "./pages/MyStoryPage.jsx";
 import { WorkWithMePage } from "./pages/WorkWithMePage.jsx";
 import { MyVenturesPage } from "./pages/MyVenturesPage.jsx";
 import { PressPage } from "./pages/PressPage.jsx";
-import { LatestPage } from "./pages/LatestPage.jsx";
+import { BlogPage } from "./pages/BlogPage.jsx";
 import { ContactPage } from "./pages/ContactPage.jsx";
 
 const router = createBrowserRouter([
@@ -22,7 +22,9 @@ const router = createBrowserRouter([
       { path: "notpaused", element: <Navigate to="/my-ventures?tab=notpaused" replace /> },
       { path: "press", element: <PressPage /> },
       { path: "achievements", element: <Navigate to="/press" replace /> },
-      { path: "latest", element: <LatestPage /> },
+      { path: "latest", element: <Navigate to="/blog" replace /> },
+      { path: "blog", element: <BlogPage /> },
+      { path: "blog/:id", element: <BlogPage /> },
       { path: "contact", element: <ContactPage /> },
     ]
   },

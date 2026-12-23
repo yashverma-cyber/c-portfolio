@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
-import logoImage from "../../assets/woman_entrepreneur_logo.png";
+import { ChevronDown, Download, Menu, X } from "lucide-react";
+import { BrandMark } from "../ui/BrandMark";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -28,11 +28,11 @@ export function Navbar() {
     },
     
     { name: "Press Room", path: "/achievements" },
-    // Yahan se subItems hata diya gaya hai
     { name: "Work with Me", path: "/work-with-me" },
-    { name: "Latest", path: "/latest" },
-    // { name: "Contact", path: "/contact" },
+    { name: "Blog", path: "/blog" },
   ];
+
+  const cvUrl = `${import.meta.env.BASE_URL}Kirti_Yadav_CV.pdf`;
 
   const currentPath = location.pathname.replace(/\/$/, "");
 
@@ -65,15 +65,15 @@ export function Navbar() {
     <nav
       className="fixed top-0 left-0 w-full z-50 transition-all duration-300"
       style={{
-        backgroundColor: isScrolled
-          ? "rgba(252, 248, 247, 0.15)"
+        background: isScrolled
+          ? "linear-gradient(180deg, rgba(230, 190, 198, 0.96) 0%, rgba(252, 248, 247, 0.98) 100%)"
           : "transparent",
-        backdropFilter: isScrolled ? "blur(24px) saturate(1.8) brightness(1.05)" : "none",
-        WebkitBackdropFilter: isScrolled ? "blur(24px) saturate(1.8) brightness(1.05)" : "none",
+        backdropFilter: isScrolled ? "blur(16px)" : "none",
+        WebkitBackdropFilter: isScrolled ? "blur(16px)" : "none",
         borderBottom: isScrolled
-          ? "1px solid rgba(232, 205, 211, 0.35)"
+          ? "1px solid var(--border)"
           : "1px solid transparent",
-        boxShadow: isScrolled ? "0 4px 30px rgba(181, 94, 121, 0.06)" : "none"
+        boxShadow: isScrolled ? "0 6px 24px rgba(181, 94, 121, 0.08)" : "none"
       }}
     >
       <div
@@ -83,13 +83,9 @@ export function Navbar() {
 
         {/* Logo */}
         <div className="flex-shrink-0">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-14 h-14 flex items-center justify-center mr-2.5 rounded-full bg-white shadow-md transition-transform duration-500 group-hover:scale-105 overflow-hidden border border-[#E8CDD3]/80">
-              <img 
-                src={logoImage} 
-                alt="Women Entrepreneur Logo" 
-                className="w-[120%] h-[120%] object-cover mix-blend-multiply -scale-x-100" 
-              />
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-11 h-11 flex items-center justify-center rounded-full shadow-sm transition-transform duration-300 group-hover:scale-105">
+              <BrandMark className="w-11 h-11" />
             </div>
             <div className="flex flex-col justify-center">
               <span
@@ -107,7 +103,7 @@ export function Navbar() {
         </div>
 
         {/* Nav links */}
-        <div className="hidden xl:flex items-center justify-center gap-7 font-body font-medium text-[11px] tracking-[0.14em] uppercase">
+        <div className="hidden xl:flex items-center justify-center gap-5 2xl:gap-7 font-body font-medium text-[11px] tracking-[0.14em] uppercase">
           {navItems.map((item) => {
             const active = isActive(item.path);
             const defaultTextColor = useWhiteTextAtTop ? "rgba(255, 255, 255, 0.95)" : "#2E2326";
@@ -118,7 +114,7 @@ export function Navbar() {
                 <div key={item.name} className="relative group py-2">
                   <Link
                     to={item.path}
-                    className="flex items-center gap-1 pb-1 transition-colors duration-200"
+                    className="flex items-center gap-1 pb-1 transition-colors duration-200 whitespace-nowrap"
                     style={{ color: active ? activeTextColor : defaultTextColor }}
                   >
                     <span className={active ? "font-bold" : "group-hover:opacity-100 transition-opacity"}>
@@ -159,7 +155,7 @@ export function Navbar() {
               <Link
                 key={item.name}
                 to={item.path}
-                className="relative pb-1 transition-colors duration-200 group"
+                className="relative pb-1 transition-colors duration-200 group whitespace-nowrap"
                 style={{ color: active ? activeTextColor : defaultTextColor }}
               >
                 <span className={active ? "font-bold" : "group-hover:opacity-100 transition-opacity"}>
@@ -176,6 +172,15 @@ export function Navbar() {
               </Link>
             );
           })}
+
+          <a
+            href={cvUrl}
+            download="Kirti_Yadav_CV.pdf"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#B55E79] text-white font-bold text-[10px] tracking-[0.14em] uppercase hover:bg-[#8e455c] transition-colors shadow-sm whitespace-nowrap"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download CV</span>
+          </a>
         </div>
 
         {/* Mobile menu button */}
@@ -228,6 +233,16 @@ export function Navbar() {
               </div>
             );
           })}
+
+          <a
+            href={cvUrl}
+            download="Kirti_Yadav_CV.pdf"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#B55E79] text-white font-bold text-xs tracking-[0.15em] uppercase hover:bg-[#8e455c] transition-colors shadow-md w-fit"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download CV</span>
+          </a>
         </div>
       </div>
     </nav>

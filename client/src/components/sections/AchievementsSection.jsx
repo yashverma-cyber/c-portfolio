@@ -54,7 +54,7 @@ const theme = {
 
 const milestones = [
   { year: "2024", category: "Pitching", icon: Rocket, title: "Women Leadership Conclave — Pitcher", short: "Selected nationally — pitched before IIT Guwahati & Embassy of Israel.", image: womenpreneurAward },
-  { year: "2024", category: "Award", icon: Award, title: "ISRO India ", short: "Honored with an award at ISRO — a proud moment for the mission behind KuKClean.", image: womenpreneurSpeaking },
+  { year: "2024", category: "Award", icon: Award, title: "ISRO India ", short: "Honored with an award at ISRO — a proud moment for the mission behind KuKClean.", image: womenpreneurSpeaking, objectPosition: "50% 72%" },
   { year: "2024", category: "Felicitation", icon: Star, title: "Tumkur University Felicitation", short: "Honoured at Tumkur University, felicitated for the mentoring work with early-stage student founders.", image: womenpreneurPitching },
   { year: "2023", category: "Incubation", icon: GraduationCap, title: "Goldman Sachs 10k Women", short: "Graduate of the GS 10,000 Women Entrepreneur Program at NSRCEL, IIMB.", image: womenpreneurJury },
   { year: "2023", category: "Govt Grant", icon: Sprout, title: "RKVY-RAFTAAR ,IIMR Nutrihub", short: "Recognised at International Nutri Cereal Convention 5.0 by ICAR-IIMR, Ministry of Agriculture.", image: womenpreneurGrant },
@@ -262,7 +262,7 @@ export function AchievementsSection() {
             {credentials.map((c, i) => (
               <div
                 key={i}
-                className="reveal shimmer-card bg-white/80 border border-[#E8CDD3] p-7 rounded-3xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-3 group"
+                className="reveal shimmer-card bg-white border border-[#D9AEBA] p-7 rounded-3xl shadow-[0_4px_20px_rgba(181,94,121,0.07)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-3 group"
               >
                 <div
                   className="w-12 h-12 rounded-2xl bg-[#F4D9DE] flex items-center justify-center text-[#B55E79] group-hover:bg-[#B55E79] group-hover:text-white transition-colors duration-500 shadow-sm"
@@ -299,7 +299,7 @@ export function AchievementsSection() {
                 rel="noopener noreferrer"
                 className="block h-full cursor-pointer no-underline hover:opacity-80 transition-opacity"
               >
-                <div className="reveal shimmer-card bg-white/80 border border-[#E8CDD3] p-7 rounded-3xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-3 group flex h-full flex-col">
+                <div className="reveal shimmer-card bg-white border border-[#D9AEBA] p-7 rounded-3xl shadow-[0_4px_20px_rgba(181,94,121,0.07)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-3 group flex h-full flex-col">
                   <div className="w-12 h-12 rounded-2xl bg-[#F4D9DE] flex items-center justify-center text-[#B55E79] group-hover:bg-[#B55E79] group-hover:text-white transition-colors duration-500 shadow-sm">
                     <Newspaper className="w-6 h-6" strokeWidth={1.5} />
                   </div>
@@ -401,16 +401,16 @@ export function AchievementsSection() {
               return (
                 <div
                   key={idx}
-                  className="reveal shimmer-card bg-white/80 border border-[#E8CDD3] rounded-3xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group h-full overflow-hidden"
+                  className="reveal shimmer-card bg-white border border-[#D9AEBA] rounded-3xl shadow-[0_4px_20px_rgba(181,94,121,0.07)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group h-full overflow-hidden"
                   style={{ transitionDelay: `${(idx % 3) * 80}ms` }}
                 >
-                  <div className="relative w-full h-52 overflow-hidden">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#F4D9DE]/30">
                     {item.image ? (
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-contain bg-[#F9F1F3] transition-transform duration-500 group-hover:scale-[1.02]"
-                        style={{ objectPosition: "center" }}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        style={{ objectPosition: item.objectPosition || "center 30%" }}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#F4D9DE] to-[#E6BEC6] flex items-center justify-center">
@@ -418,14 +418,14 @@ export function AchievementsSection() {
                       </div>
                     )}
                     <div className="absolute top-3 right-3 z-10">
-                      <span className="bg-white/90 backdrop-blur-sm text-[#B55E79] text-[9px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-sm">
+                      <span className="bg-white/95 backdrop-blur-sm text-[#B55E79] text-[9px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-sm">
                         {item.category}
                       </span>
                     </div>
-                    <div className="absolute inset-0 bg-[#2E2326]/80 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+                    <div className="absolute inset-0 bg-[#2E2326]/85 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
                       <div className="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                         <h4 className="font-serif font-bold text-base mb-2 leading-snug">{item.title}</h4>
-                        <p className="text-xs font-light leading-relaxed text-white/80">{item.short}</p>
+                        <p className="text-xs font-light leading-relaxed text-white/90">{item.short}</p>
                       </div>
                     </div>
                   </div>

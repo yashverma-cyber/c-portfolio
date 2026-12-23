@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap');
 @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
@@ -58,16 +57,19 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
-   DESIGN TOKENS — Luxury Dusty Rose Editorial Palette
+   DESIGN TOKENS — Shared Luxury Dusty Rose Editorial Palette
+   Change colors here to update the entire site in one place.
    ══════════════════════════════════════════════════════════════ */
 :root {
   --background: #FCF8F7;
+  --surface: #FFFFFF;
   --foreground: #2E2326;
-  --card: #FFF9FA;
+  --card: #FFFFFF;
   --card-foreground: #2E2326;
-  --popover: #FFF9FA;
+  --popover: #FFFFFF;
   --popover-foreground: #2E2326;
-  --primary: #CF99A6;
+  --primary: #B55E79;
+  --primary-hover: #8E455C;
   --primary-dark: #2E2326;
   --primary-light: #E6BEC6;
   --primary-foreground: #FFFFFF;
@@ -76,45 +78,93 @@
   --secondary-bg: #F4D9DE;
   --muted: #F4D9DE;
   --muted-foreground: #5F5358;
-  --accent: #B55E79;
+  --accent: #CF99A6;
   --accent-soft: #F4D9DE;
   --accent-foreground: #FFFFFF;
-  --destructive: #DC2626;
+  --destructive: #B55E79;
   --destructive-foreground: #FFFFFF;
-  --border: #E8CDD3;
-  --input: #E8CDD3;
-  --ring: #CF99A6;
+  --border: #D9AEBA;
+  --input: #D9AEBA;
+  --ring: #B55E79;
   --text-primary: #2E2326;
   --text-secondary: #5F5358;
-  --cta: #E9F5B8;
-  --cta-hover: #D8ED8F;
-  --hover-bg: #F6E5E8;
+  --hover-bg: #F4D9DE;
+  --gradient-brand: linear-gradient(135deg, #CF99A6 0%, #B55E79 100%);
+  --gradient-hero: linear-gradient(180deg, #E6BEC6 0%, #FCF8F7 100%);
+  --gradient-surface: linear-gradient(160deg, #FCF8F7 0%, #F4D9DE 100%);
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --radius: 1.5rem;
 }
 
 /* ══════════════════════════════════════
-   BASE LAYER & TYPOGRAPHY
+   BASE LAYER & TYPOGRAPHY SCALE
    ══════════════════════════════════════ */
 @layer base {
   body {
     @apply bg-background text-foreground overflow-x-hidden antialiased;
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   section {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 84px;
   }
 
   h1, h2, h3, h4, h5, h6, .font-serif {
-    font-family: 'Playfair Display', Georgia, serif;
-  }
-
-  .font-script {
-    font-family: 'Caveat', cursive;
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
   }
 
   .font-body {
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-body);
+  }
+}
+
+/* ══════════════════════════════════════
+   CONTINUOUS MARQUEE (with hover pause & reduced-motion fallback)
+   ══════════════════════════════════════ */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-wrapper {
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-duplicate {
+    display: none;
   }
 }
 
